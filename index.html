@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Consignes sonores</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f5f5f5;
+    }
+    .container {
+      position: relative;
+      width: 768px; /* adapte à la largeur de ton image */
+    }
+    .cadre {
+      position: absolute;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Ton image de fond -->
+    <img src="exercice2.jpg" alt="Cadres de couleurs" width="768">
+
+    <!-- 6 zones cliquables (ajuste top/left/width/height selon ton image) -->
+    <div class="cadre" style="top:20px; left:20px; width:220px; height:220px;"
+         onclick="jouerSon('son1.mp3')"></div>
+    <div class="cadre" style="top:20px; left:270px; width:220px; height:220px;"
+         onclick="jouerSon('son2.mp3')"></div>
+    <div class="cadre" style="top:20px; left:520px; width:220px; height:220px;"
+         onclick="jouerSon('son3.mp3')"></div>
+
+    <div class="cadre" style="top:260px; left:20px; width:220px; height:220px;"
+         onclick="jouerSon('son4.mp3')"></div>
+    <div class="cadre" style="top:260px; left:270px; width:220px; height:220px;"
+         onclick="jouerSon('son5.mp3')"></div>
+    <div class="cadre" style="top:260px; left:520px; width:220px; height:220px;"
+         onclick="jouerSon('son6.mp3')"></div>
+  </div>
+
+  <script>
+    let lecteur = new Audio();
+
+    function jouerSon(fichier) {
+      lecteur.pause();        // stoppe le son en cours
+      lecteur.currentTime = 0; // remet au début
+      lecteur.src = fichier;   // change de fichier
+      lecteur.play();          // lance le nouveau son
+    }
+  </script>
+</body>
+</html>
